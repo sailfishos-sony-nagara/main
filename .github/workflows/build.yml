@@ -1,0 +1,23 @@
+name: Github CI MIC build
+
+# GITHUB_REF_NAME in the form of release-$VERSION-$RELEASE-$EXTRA_NAME
+
+on:
+  push:
+    tags:
+      - release-**-**-**
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Tag to build, release-{testing,devel}-$RELEASE-$EXTRA_NAME, e.g. release-testing-5.2.0.22-1
+        required: true
+
+jobs:
+  build:
+    permissions:
+      contents: write
+    uses: b100dian/sailfishos-mic-actions/.github/workflows/build.yml@v1
+    with:
+      env-files: devices/xqcq54.env;devices/xqct54.env
+      sdk-version: 5.0.0.43
+      tag: ${{ inputs.tag || github.ref_name }}
